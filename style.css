@@ -1,28 +1,31 @@
-/* Sets the overall website appearance */
+/* Sets the main website appearance */
 body {
     margin: 0;
     color: white;
     font-family: Georgia, serif;
 
-    /* Creates the curved color gradient */
-    background: radial-gradient(
-        ellipse at top center,
-        #50303e 0%,
-        #302039 25%,
-        #17142c 55%,
-        #080b20 85%,
-        #050819 100%
-    );
+    background:
+        /* Top center */
+        radial-gradient(ellipse at 50% 0%, #70405f, transparent 40%),
 
-    min-height: 100vh;
+        /* Middle left */
+        radial-gradient(ellipse at 0% 50%, #483d8b, transparent 40%),
+
+        /* Middle right */
+        radial-gradient(ellipse at 100% 50%, #394e83, transparent 40%),
+
+        /* Bottom right */
+        radial-gradient(ellipse at 100% 100%, #632b40, transparent 40%),
+
+        /* Base color */
+        #080b20;
 }
 
-/* Makes each section fullscreen height */
+/* Centers content within fullscreen sections */
 section {
     min-height: 100vh;
     padding: 30px;
     box-sizing: border-box;
-
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -30,19 +33,19 @@ section {
     text-align: center;
 }
 
-/* Sets the appearance of headings */
+/* Controls the appearance of headings */
 h1 {
     font-size: 42px;
     font-weight: normal;
 }
 
-/* Sets the appearance of paragraphs */
+/* Controls the appearance of paragraphs */
 p {
     font-size: 18px;
     line-height: 1.6;
 }
 
-/* Keeps images within screen boundaries */
+/* Prevents images from exceeding screen width */
 img {
     max-width: 100%;
     height: auto;
