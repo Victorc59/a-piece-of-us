@@ -1,24 +1,51 @@
-/* Sets the main website appearance */
+/* Sets the overall scrapbook appearance */
 body {
     margin: 0;
-    color: white;
+    color: #f0dfc4;
     font-family: Georgia, serif;
 
     background:
-        /* Top center */
-        radial-gradient(ellipse at 50% 0%, #70405f, transparent 40%),
+        /* Horizontal and vertical grid lines */
+        linear-gradient(#4b302040 1px, transparent 1px),
+        linear-gradient(90deg, #4b302040 1px, transparent 1px),
 
-        /* Middle left */
-        radial-gradient(ellipse at 0% 50%, #483d8b, transparent 40%),
+        /* Upper left dark brown stain */
+        radial-gradient(ellipse at 12% 8%,
+            #58351f, transparent 30%),
 
-        /* Middle right */
-        radial-gradient(ellipse at 100% 50%, #394e83, transparent 40%),
+        /* Upper right warm brown stain */
+        radial-gradient(ellipse at 85% 20%,
+            #70452b, transparent 25%),
 
-        /* Bottom right */
-        radial-gradient(ellipse at 100% 100%, #632b40, transparent 40%),
+        /* Middle left dark brown stain */
+        radial-gradient(ellipse at 5% 45%,
+            #4d2e1c, transparent 25%),
 
-        /* Base color */
-        #080b20;
+        /* Lower middle faded brown stain */
+        radial-gradient(ellipse at 65% 60%,
+            #795033, transparent 30%),
+
+        /* Lower right dark brown stain */
+        radial-gradient(ellipse at 95% 82%,
+            #50301d, transparent 30%),
+
+        /* Bottom left warm brown stain */
+        radial-gradient(ellipse at 20% 95%,
+            #654027, transparent 25%),
+
+        /* Main aged brown paper color */
+        #8c694b;
+
+    /* Controls grid and stain dimensions */
+    background-size:
+        24px 24px,
+        24px 24px,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%;
 }
 
 /* Centers content within fullscreen sections */
@@ -45,7 +72,7 @@ p {
     line-height: 1.6;
 }
 
-/* Prevents images from exceeding screen width */
+/* Keeps images within screen boundaries */
 img {
     max-width: 100%;
     height: auto;
