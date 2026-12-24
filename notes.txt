@@ -1,0 +1,7 @@
+WEBSITE DOCUMENTATION
+
+I managed to make the base website. I first played with the colors but ended up with the old vintage color. 
+Then i was able to inport the pictures but turns out the HEIC format only works on the phone but not on the computer
+so i ended up changing it to png.
+
+but at least now i gave myself a nice base to work with.
