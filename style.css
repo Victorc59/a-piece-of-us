@@ -1,55 +1,49 @@
-
-/* Removes default spacing around page */
+/* Sets the overall website appearance */
 body {
-  margin: 0;
-  background-color: rgb(8, 11, 32);
-  color: white;
-  font-family: Georgia, serif;
-}
+    margin: 0;
+    color: white;
+    font-family: Georgia, serif;
 
-/* Keeps the sky fixed onscreen */
-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 0;
-  pointer-events: none;
-  display: block;
-}
+    /* Creates the curved color gradient */
+    background: radial-gradient(
+        ellipse at top center,
+        #50303e 0%,
+        #302039 25%,
+        #17142c 55%,
+        #080b20 85%,
+        #050819 100%
+    );
 
-/* Places content above the sky */
-main {
-  position: relative;
-  z-index: 1;
+    min-height: 100vh;
 }
 
 /* Makes each section fullscreen height */
 section {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 30px;
-  box-sizing: border-box;
+    min-height: 100vh;
+    padding: 30px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
-/* Styles the main section headings */
+/* Sets the appearance of headings */
 h1 {
-  font-size: 42px;
-  font-weight: normal;
+    font-size: 42px;
+    font-weight: normal;
 }
 
-/* Styles paragraphs throughout the website */
+/* Sets the appearance of paragraphs */
 p {
-  font-size: 18px;
-  line-height: 1.8;
-  max-width: 650px;
+    font-size: 18px;
+    line-height: 1.6;
 }
 
-/* Prevents images from overflowing screens */
+/* Keeps images within screen boundaries */
 img {
-  max-width: 100%;
-  height: auto;
+    max-width: 100%;
+    height: auto;
 }
