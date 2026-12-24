@@ -1,0 +1,55 @@
+
+/* Removes default spacing around page */
+body {
+  margin: 0;
+  background-color: rgb(8, 11, 32);
+  color: white;
+  font-family: Georgia, serif;
+}
+
+/* Keeps the sky fixed onscreen */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Places content above the sky */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Makes each section fullscreen height */
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* Styles the main section headings */
+h1 {
+  font-size: 42px;
+  font-weight: normal;
+}
+
+/* Styles paragraphs throughout the website */
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 650px;
+}
+
+/* Prevents images from overflowing screens */
+img {
+  max-width: 100%;
+  height: auto;
+}
