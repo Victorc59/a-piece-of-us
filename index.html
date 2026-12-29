@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,18 +9,28 @@
     <title>For You Dear</title>
     <link rel="stylesheet" href="style.css">
 
-
-
 <style>
+
+    /* Arranges photographs horizontally on desktop */
+    .photo-gallery {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 4%;
+        padding: 30px 0;
+    }
+
     /* Creates the white photograph card */
     .card {
-        width: 20%;
+        width: 25%;
         max-width: 300px;
         background-color: white;
-        margin: 3%;
+        margin: 0;
         padding: 8px;
         border: 1px solid black;
         box-sizing: border-box;
+        box-shadow: 3px 5px 10px #00000030;
     }
 
     /* Fits photograph inside white card */
@@ -41,82 +52,151 @@
         overflow-wrap: break-word;
     }
 
-    /* Adjusts cards for smaller screens */
+    /* First photograph */
+    .card:nth-child(1) {
+        transform: rotate(-4deg);
+        margin-top: 10px;
+    }
+
+    /* Second photograph */
+    .card:nth-child(2) {
+        transform: rotate(3deg);
+        margin-top: 30px;
+    }
+
+    /* Third photograph */
+    .card:nth-child(3) {
+        transform: rotate(-2deg);
+        margin-top: 5px;
+    }
+
+
+    /* =========================
+       MOBILE COMPATIBILITY
+       ========================= */
+
     @media (max-width: 600px) {
+
+        /* Stacks photographs vertically */
+        .photo-gallery {
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 25px 0;
+        }
+
+        /* Adjusts photograph size */
         .card {
-            width: 55%;
+            width: 65%;
             padding: 6px;
         }
 
+        /* Shifts first photograph slightly left */
+        .card:nth-child(1) {
+            margin: 0;
+            transform: translateX(-6%) rotate(-4deg);
+        }
+
+        /* Shifts second photograph slightly right */
+        .card:nth-child(2) {
+            margin: 0;
+            transform: translateX(6%) rotate(3deg);
+        }
+
+        /* Shifts third photograph slightly left */
+        .card:nth-child(3) {
+            margin: 0;
+            transform: translateX(-4%) rotate(-2deg);
+        }
+
+        /* Adjusts caption size */
         .card-txt {
             font-size: 12px;
             padding: 6px;
         }
     }
+
 </style>
-    
+
 </head>
 
 <body>
 
     <!-- Introduction to our little scrapbook -->
     <section>
+
         <h1>A piece of us</h1>
+
         <p style="font-size: 10px; opacity: 0.5;">
             Scroll down ♡
         </p>
+
     </section>
 
 
     <!-- Collection of our favorite memories -->
     <section>
+
         <h1>Our Memories</h1>
         <h1>&amp;</h1>
         <h1>Our Pictures</h1>
 
 
-        <!-- Shifts the card toward left -->
-        <div class="card" style="margin-right: 30%;">
-            <img src="smooch.png">
-            <p class="card-txt">hehe me a lucky guy</p>
+        <!-- Container for all three photographs -->
+        <div class="photo-gallery">
+
+
+            <!-- First photograph -->
+            <div class="card">
+                <img src="smooch.png" alt="Our memory">
+                <p class="card-txt">hehe me a lucky guy</p>
+            </div>
+
+
+            <!-- Second photograph -->
+            <div class="card">
+                <img src="coffee.png" alt="Our coffee date">
+                <p class="card-txt">always nice to see u smile</p>
+            </div>
+
+
+            <!-- Third photograph -->
+            <div class="card">
+                <img src="hangout.png" alt="Our hangout">
+                <p class="card-txt">i like hanging out</p>
+            </div>
+
+
         </div>
-
-
-        <!-- Keeps the card centered horizontally -->
-        <div class="card">
-            <img src="coffee.png">
-            <p class="card-txt">always nice to see u smile</p>
-        </div>
-
-
-        <!-- Shifts the card toward right -->
-        <div class="card" style="margin-left: 30%;">
-            <img src="hangout.png">
-            <p class="card-txt">i like hanging out</p>
-        </div>
-
 
     </section>
 
 
     <!-- A personal letter for you -->
     <section>
+
         <h1>A Letter For You</h1>
 
-<em>
-        
-        <p>roses are red <br> 
-        violets are blue <br>
-      My lips feel so lonely, <br>
-Don't you feel lonely too?
-</em>
-<h3>or</h3> 
-<em>
-        <p>roses are red <br> 
-        violets are blue <br>
-        i hope that by tonight  <br>
-        my body is too</p> 
-        </em>
+        <p>
+            <em>
+                roses are red <br>
+                violets are blue <br>
+                My lips feel so lonely, <br>
+                Don't you feel lonely too?
+            </em>
+        </p>
+
+        <h3>or</h3>
+
+        <p>
+            <em>
+                roses are red <br>
+                violets are blue <br>
+                i hope that by tonight <br>
+                my body is too
+            </em>
+        </p>
+
     </section>
 
 </body>
