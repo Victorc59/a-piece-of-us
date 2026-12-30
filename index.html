@@ -11,27 +11,52 @@
 
 <style>
 
-    /* Arranges photographs horizontally on desktop */
+    /* =========================
+       MEMORIES SECTION
+       ========================= */
+
+    .memories {
+        height: auto;
+        min-height: 0;
+        padding-bottom: 30px;
+    }
+
+
+    /* =========================
+       PHOTOGRAPH GALLERY
+       ========================= */
+
+    /* Arranges three photographs per row */
     .photo-gallery {
+        width: 100%;
         display: flex;
         flex-direction: row;
+        flex-wrap: wrap;
         justify-content: center;
         align-items: flex-start;
-        gap: 4%;
-        padding: 30px 0;
+        gap: 50px 4%;
+        padding: 30px 0 45px;
+        box-sizing: border-box;
     }
+
 
     /* Creates the white photograph card */
     .card {
         width: 25%;
         max-width: 300px;
+        flex-shrink: 0;
         background-color: white;
         margin: 0;
         padding: 8px;
         border: 1px solid black;
         box-sizing: border-box;
         box-shadow: 3px 5px 10px #00000030;
+
+        /* Random desktop positioning */
+        transform: translateY(var(--offset-y, 0px))
+                   rotate(var(--rotation, 0deg));
     }
+
 
     /* Fits photograph inside white card */
     .card img {
@@ -42,6 +67,7 @@
         margin: 0;
     }
 
+
     /* Styles caption inside photograph card */
     .card-txt {
         padding: 10px;
@@ -50,24 +76,6 @@
         font-size: 14px;
         text-align: center;
         overflow-wrap: break-word;
-    }
-
-    /* First photograph */
-    .card:nth-child(1) {
-        transform: rotate(-4deg);
-        margin-top: 10px;
-    }
-
-    /* Second photograph */
-    .card:nth-child(2) {
-        transform: rotate(3deg);
-        margin-top: 30px;
-    }
-
-    /* Third photograph */
-    .card:nth-child(3) {
-        transform: rotate(-2deg);
-        margin-top: 5px;
     }
 
 
@@ -80,34 +88,23 @@
         /* Stacks photographs vertically */
         .photo-gallery {
             flex-direction: column;
+            flex-wrap: nowrap;
             align-items: center;
-            gap: 30px;
+            gap: 35px;
             padding: 25px 0;
         }
 
-        /* Adjusts photograph size */
+
+        /* Adjusts photograph size and positioning */
         .card {
             width: 65%;
             padding: 6px;
+
+            /* Random mobile positioning */
+            transform: translateX(var(--offset-x, 0px))
+                       rotate(var(--rotation, 0deg));
         }
 
-        /* Shifts first photograph slightly left */
-        .card:nth-child(1) {
-            margin: 0;
-            transform: translateX(-6%) rotate(-4deg);
-        }
-
-        /* Shifts second photograph slightly right */
-        .card:nth-child(2) {
-            margin: 0;
-            transform: translateX(6%) rotate(3deg);
-        }
-
-        /* Shifts third photograph slightly left */
-        .card:nth-child(3) {
-            margin: 0;
-            transform: translateX(-4%) rotate(-2deg);
-        }
 
         /* Adjusts caption size */
         .card-txt {
@@ -135,14 +132,14 @@
 
 
     <!-- Collection of our favorite memories -->
-    <section>
+    <section class="memories">
 
         <h1>Our Memories</h1>
         <h1>&amp;</h1>
         <h1>Our Pictures</h1>
 
 
-        <!-- Container for all three photographs -->
+        <!-- Container for all photographs -->
         <div class="photo-gallery">
 
 
@@ -165,6 +162,9 @@
                 <img src="hangout.png" alt="Our hangout">
                 <p class="card-txt">i like hanging out</p>
             </div>
+
+
+            <!-- ADD MORE PHOTOGRAPHS HERE -->
 
 
         </div>
@@ -198,6 +198,33 @@
         </p>
 
     </section>
+
+
+    <!-- =========================
+         RANDOM PHOTOGRAPH POSITIONS
+         ========================= -->
+
+    <script>
+
+        document.querySelectorAll(".photo-gallery .card").forEach(card => {
+
+            // Random rotation between -5 and +5 degrees
+            const rotation = Math.random() * 10 - 5;
+
+            // Random desktop vertical offset (0 to 25px)
+            const offsetY = Math.random() * 25;
+
+            // Random mobile horizontal offset (-20 to +20px)
+            const offsetX = Math.random() * 40 - 20;
+
+            // Applies the random values to CSS
+            card.style.setProperty("--rotation", rotation + "deg");
+            card.style.setProperty("--offset-y", offsetY + "px");
+            card.style.setProperty("--offset-x", offsetX + "px");
+
+        });
+
+    </script>
 
 </body>
 
