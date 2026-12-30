@@ -101,14 +101,14 @@
 
         document.querySelectorAll(".photo-gallery .card").forEach(card => {
 
-            // Random rotation between -5 and +5 degrees
-            const rotation = Math.random() * 10 - 5;
+            // Random rotation between -12 and +12 degrees
+            const rotation = Math.random() * 24 - 12;
 
-            // Random desktop vertical offset (0 to 25px)
-            const offsetY = Math.random() * 25;
+            // Random desktop vertical offset (0 to 32px)
+            const offsetY = Math.random() * 32;
 
-            // Random mobile horizontal offset (-20 to +20px)
-            const offsetX = Math.random() * 40 - 20;
+            // Random mobile horizontal offset (-30 to +30px)
+            const offsetX = Math.random() * 60 - 30;
 
             // Applies the random values to CSS
             card.style.setProperty("--rotation", rotation + "deg");
